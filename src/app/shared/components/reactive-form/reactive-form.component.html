@@ -1,0 +1,133 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 mt-5">
+            <div class="card">
+                <div class="card-header text-center text-white bg-dark">
+                    <h4>signUp</h4>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+
+                        <div class="form-group mb-0">
+                            <label for="username">Username* </label>
+                            <input placeholder="username" type="text" required formControlName="username" id="username"
+                                class="form-control" minlength="5">
+
+
+                            <div *ngIf="f['username'].invalid">
+                                <small class="text-danger"
+                                    *ngIf="f['username'].dirty && f['username'].hasError('pattern')">Invalid username
+                                    <br></small>
+                                <small class="text-danger"
+                                    *ngIf="f['username'].dirty && f['username'].hasError('required')">Username is
+                                    required field..</small>
+
+                                <small class="text-danger"
+                                    *ngIf="f['username'].dirty && f['username'].hasError('minlength')">Username must be
+                                    5 letter</small>
+
+
+
+                            </div>
+
+
+                        </div>
+
+                        <div class="form-group mt-3">
+                            <label for="email">Email* </label>
+                            <input placeholder="email" type="text" id="email" class="form-control"
+                                formControlName="email">
+
+                            <small class="text-danger"
+                                *ngIf="f['email'].dirty && f['email'].hasError('pattern')">Invalid email..</small>
+                        </div>
+
+                        <div>
+                            <label for="gender">Gender: </label>
+                            <label *ngFor="let g of gender" class="ml-2 mr-0">
+                                <input [value]="g" type="radio" id="gender" formControlName="gender" >
+                                {{g}}
+                            </label>
+                        </div>
+
+                            <h3>Address</h3>
+
+                        <div class="row" formGroupName="Address">
+                            <div class="col-md-6" formGroupName="currentAdd">
+                                <div class="form-group">
+                                    <label for="curr-country">Country</label>
+                                    <select id="curr-country" class="form-control" formControlName="country">
+                                        <option value="india">india</option>
+                                        <option [value]="c" *ngFor="let c of country">{{c}}</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="curr-state">State</label>
+                                    <input type="text" id="curr-state" formControlName="state" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="curr-city">City</label>
+                                    <input type="text" id="curr-city" class="form-control" formControlName="city">
+                                </div>
+                                <div class="form-group">
+                                    <label for="curr-pin">Pin-Code</label>
+                                    <input type="text" id="curr-pin" class="form-control" formControlName="pincode">
+                                </div>
+                            </div>
+                            <div class="col-md-6" formGroupName="permanentAdd">
+
+                                <div class="form-group">
+                                    <label for="per-country">Country</label>
+                                    <select id="per-country" class="form-control" formControlName="country">
+                                        <option value="">india</option>
+                                        <option [value]="c" *ngFor="let c of country">{{c}}</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="per-state">State</label>
+                                    <input type="text" id="per-state" formControlName="state" class="form-control">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="per-city">City</label>
+                                    <input type="text" id="per-city" class="form-control" formControlName="city">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="per-pin">Pin-Code</label>
+                                    <input type="text" id="per-pin" class="form-control" formControlName="pincode">
+                                </div>
+                              
+                            </div>
+
+                                  <div>
+                                    <input class="ml-4" type="checkbox" formControlName="isAddressSame">
+
+                                    <label for="isAdd">Is Address Same?</label>
+                                </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-10 mb-3">
+                                <label for=""></label>
+                                <input type="text" name="" id="" formArrayName="skills" class="form-control">
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                        </div>
+                    </form>
+                    <button class="btn btn-primary btn-block btn-sm">SignUp</button>
+
+                </div>
+            </div>
+        </div>
+        <p>{{signUpForm.value | json}}</p>
+
+
+    </div>
+
+</div>

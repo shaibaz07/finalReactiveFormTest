@@ -1,0 +1,41 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mt-5">
+            <div class="card">
+                <div class="card-header text-center bg-dark text-white">
+                    <h3> Sign Up</h3>
+
+                </div>
+                <div class="card-body">
+                    <form #signUpForm="ngForm">
+
+                        <div class="form-group">
+                            <label for="username">Username*</label>
+                            <input type="text" class="form-control" #username="ngModel" ngModel name="username">
+                            <div *ngIf="username.invalid && username.touched">
+                                <small *ngIf="username.dirty && username.hasError('required')">Username is requird field</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email*</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="question">Select your secutity questions</label>
+                            <select id="questions" class="form-control">
+                                <option value="">select</option>
+                                <option value="">Which was your favourate best freind in school ?</option>
+                                <option value="">What was your player of birth?</option>
+                                <option value="">Which was your favourate book in primary ?</option>
+
+
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-block btn-sm">SignUp</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
